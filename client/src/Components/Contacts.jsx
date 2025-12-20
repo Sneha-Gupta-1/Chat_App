@@ -72,6 +72,12 @@ background-color:hsla(257, 95%, 16%, 1.00);
     gap: 1rem;
     img{
       height:2rem;
-      }}
+      }
+    h3{
+      color:white;
+      text-transform:uppercase;
+    }
+      .c
+    }
 
 `
