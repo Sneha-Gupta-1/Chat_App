@@ -33,6 +33,7 @@ function Chat() {
           const { data } = await axios.get(
             `${allUsersRoute}/${currentUser._id}`
           );
+console.log(JSON.parse(localStorage.getItem("chat-app-user")));
           setContacts(data);
         } else {
           navigate("/setAvatar");

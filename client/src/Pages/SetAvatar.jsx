@@ -1,7 +1,7 @@
 import styled from "styled-components";
 import { useNavigate } from "react-router-dom";
 import loader from "../assets/loading.gif";
-import React,{useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import axios from "axios";
@@ -43,17 +43,22 @@ export default function SetAvatar() {
       return;
     }
     // Example: send selected avatar to backend
-    const user = await JSON.parse(localStorage.getItem("chat-app-user"));
-    const {data}=await axios.post(`${setAvatarRoute}/${user._id}`,{ avatar: avatars[selectedAvatar] });
+    const user = JSON.parse(localStorage.getItem("chat-app-user"));
+    const { data } = await axios.post(`${setAvatarRoute}/${user._id}`, {
+      avatar: avatars[selectedAvatar],
+    });
     toast.success("Avatar set successfully!", toastOptions);
-    if(data.isSet){
-      user.isAvatarImageSet=true;
-      user.avatarImage=data.avatar;
-      localStorage.setItem("chat-app-user",JSON.stringify(user));
+    if (data.isSet) {
+      const updatedUser = {
+        ...user,
+        isAvatarImageSet: true,
+        avatarImage: data.avatar,
+      };
+      localStorage.setItem("chat-app-user", JSON.stringify(updatedUser));
+      toast.success("Avatar set successfully!", toastOptions);
       navigate("/");
-    }
-    else{
-      toast.error("Error Setting an Avatar. Please try Again",toastOptions);
+    } else {
+      toast.error("Error Setting an Avatar. Please try Again", toastOptions);
     }
   };
 
@@ -72,7 +77,9 @@ export default function SetAvatar() {
             {avatars.map((avatar, index) => (
               <div
                 key={index}
-                className={`avatar ${selectedAvatar === index ? "selected" : ""}`}
+                className={`avatar ${
+                  selectedAvatar === index ? "selected" : ""
+                }`}
                 onClick={() => setSelectedAvatar(index)}
               >
                 <img src={avatar} alt={`avatar-${index}`} />

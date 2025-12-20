@@ -65,7 +65,7 @@ module.exports.setAvatar= async(req,res,next)=>{
   });
     return res.json({
       isSet:true,
-      image: userData.avatarImage,
+      avatar: userData.avatarImage,
     })
   } catch (ex) {
     next(ex)

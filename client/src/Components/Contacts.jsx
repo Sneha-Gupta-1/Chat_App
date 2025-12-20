@@ -62,7 +62,7 @@ export const Contacts = ({contacts,currentUser}) => {
 
 const Container =styled.div`
 display:grid;
-gid-template-column: 10% 75% 15%;
+gid-template-columns: 10% 75% 15%;
 overflow:hidden;
 background-color:hsla(257, 95%, 16%, 1.00);
 .brand{
