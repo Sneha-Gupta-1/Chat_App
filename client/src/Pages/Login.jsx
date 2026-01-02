@@ -32,7 +32,7 @@ function Login() {
     event.preventDefault();
     if (handleValidation()) {
       const { password, username } = values;
-      const { data } = await axios.get(loginRoute, {
+      const { data } = await axios.post(loginRoute, {
         username,
         password,
       });
@@ -55,13 +55,11 @@ function Login() {
 
   const handleValidation = () => {
     const { password, username } = values;
-    if (username.length === "") {
-      toast.error("Email or Password is required", toastOptions);
-      return false;
-    } else if (password === "") {
-      toast.error("Email or Password is required", toastOptions);
-      return false;
-    }
+    if (username === "" || password === "") {
+    toast.error("Email or Password is required", toastOptions);
+    return false;
+}
+
     return true;
   };
 

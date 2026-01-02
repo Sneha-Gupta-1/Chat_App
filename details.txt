@@ -1,8 +1,12 @@
 Frontend
 npx create-react-app
-npm i axios for api calling
-styles-components  for styling 
-react router dom for routing
+npm i axios ----------> for api calling
+styles-components --------------> for styling 
+react router dom------------> for routing
+react-icons
+install buffer-----------------> for managing large amount of data comming through api
+npm i react-toastify----------->  for notification
+emoji-picker-react -----------> for emoji 
 
 directories Pages(reactcomponents (register.jsx, login.jsx,chat.jsx)), Components, utils
 
@@ -10,21 +14,17 @@ configure routes for every page in app.js
 create register page 
 jisefin sans google font
 (react chrome extension ) => where you can see components and its states;
- npm i react-toastify  for notification
-
- now in set avatar link for avatar api 
- install buffer for managing large amount of data comming through api
+now in set avatar link for avatar api 
 
 
 
-QWERTYUIOP[]\ASDFGHJKL;'      
-ZXCVBNM,./1234567890-=
+
 
 Backend
 npm init
-npm i express for simplyfing and interacting with server 
-mongoose for interacting with database mongo db
-nodemon so that we don't need to start of server everytime
+npm i express-----------------> for simplyfing and interacting with server 
+mongoose--------------> for interacting with database mongo db
+nodemon ----------->so that we don't need to start of server everytime
 socket.io 
 bcrypt 
 cors 

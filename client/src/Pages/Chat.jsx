@@ -1,14 +1,20 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import styled from "styled-components";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-import { allUsersRoute } from "../Utils/APIRoutes";
+import { allUsersRoute, host } from "../Utils/APIRoutes";
 import { Contacts } from "../Components/Contacts";
+import { Welcome } from "../Components/Welcome";
+import { ChatContainer } from "../Components/ChatContainer";
+import { io } from "socket.io-client";
 
 function Chat() {
+  const socket = useRef();
   const navigate = useNavigate();
   const [contacts, setContacts] = useState([]);
   const [currentUser, setCurrentUser] = useState(undefined);
+  const [currentChat, setCurrentChat] = useState(undefined);
+  const [isLoaded, setIsLoaded] = useState(false);
 
   // FIRST USEEFFECT
   useEffect(() => {
@@ -18,12 +24,18 @@ function Chat() {
         navigate("/login");
       } else {
         setCurrentUser(JSON.parse(storedUser));
+        setIsLoaded(true);
       }
-
-    
     }
     loadUser();
   }, [navigate]);
+
+  useEffect(() => {
+    if (currentUser) {
+      socket.current = io(host);
+      socket.current.emit("add-user", currentUser._id);
+    }
+  });
 
   // SECOND USEEFFECT
   useEffect(() => {
@@ -33,7 +45,7 @@ function Chat() {
           const { data } = await axios.get(
             `${allUsersRoute}/${currentUser._id}`
           );
-console.log(JSON.parse(localStorage.getItem("chat-app-user")));
+          // console.log(JSON.parse(localStorage.getItem("chat-app-user")));
           setContacts(data);
         } else {
           navigate("/setAvatar");
@@ -43,10 +55,27 @@ console.log(JSON.parse(localStorage.getItem("chat-app-user")));
     fetchContacts();
   }, [currentUser, navigate]);
 
+  const handleChatChange = (chat) => {
+    setCurrentChat(chat);
+  };
+
   return (
     <Container>
       <div className="container">
-        <Contacts contacts={contacts} currentUser={currentUser} />
+        <Contacts
+          contacts={contacts}
+          currentUser={currentUser}
+          changeChat={handleChatChange}
+        />
+        {isLoaded && currentChat === undefined ? (
+          <Welcome currentUser={currentUser} />
+        ) : (
+          <ChatContainer
+            currentChat={currentChat}
+            currentUser={currentUser}
+            socket={socket}
+          />
+        )}
       </div>
     </Container>
   );
@@ -61,7 +90,7 @@ const Container = styled.div`
   justify-content: center;
   align-items: center;
   background-color: hsl(15 0% 14%);
-  
+
   .container {
     height: 85vh;
     width: 85vw;
